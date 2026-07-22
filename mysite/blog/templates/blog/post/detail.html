@@ -1,0 +1,76 @@
+{% extends "blog/base.html" %}
+{% load markdownify %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="post-detail">
+    {% if post.category %}
+    <p class="categories">{{ post.category }}</p>
+    {% endif %}
+    <h1>{{ post.title }}</h1>
+    <p class="meta">
+        <span class="author">{{ post.author }}</span>
+        <span class="date"> / {{ post.publish }}</span>
+    </p>
+    {% if post.image %}
+    <div class="detail-image-wrap">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+    </div>
+    {% endif %}
+    <div class="post-text">
+        {{ post.body|markdownify }}
+    </div>
+
+    <!-- Share Options link only -->
+    <div class="share-btn-wrap" style="margin-top:30px;">
+        <a href="{% url 'blog:post_share' post.id %}"
+            style="display:inline-block; padding:10px 24px; background:#c0392b; color:#fff; border-radius:8px; text-decoration:none; font-weight:600;">Share Options</a>
+    </div>
+
+    <!-- Similar Posts -->
+    {% if similar_posts %}
+    <div class="similar-posts">
+        <h2>Similar Posts</h2>
+        {% for post in similar_posts %}
+        <div class="similar-post-item">
+            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+        </div>
+        {% empty %}
+        <p>There are no similar posts yet.</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Comments -->
+    <div class="comments-section">
+        {% with comments.count as total_comments %}
+        <h2>{{ total_comments }} comment{{ total_comments|pluralize }}</h2>
+        {% endwith %}
+
+        {% for comment in comments %}
+        <div class="comment">
+            <p class="info">
+                Comment {{ forloop.counter }} by
+                <span class="comment-author">{{ comment.name }}</span>
+                — {{ comment.created }}
+            </p>
+            {{ comment.body|markdownify }}
+        </div>
+        {% empty %}
+        <p class="no-comments">There are no comments yet. Be the first!</p>
+        {% endfor %}
+    </div>
+
+    {% include "blog/post/includes/comment_form.html" with post=post form=form %}
+</div>
+{% endblock %}
+
+{% block sidebar_posts %}
+{% for post in latest_posts %}
+<div class="latest-post-item">
+    <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+    <span class="latest-post-date">{{ post.publish|date:"M d, Y" }}</span>
+</div>
+{% endfor %}
+{% endblock %}

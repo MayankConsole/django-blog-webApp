@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}My Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="container nav">
+            <div class="logo">True Mind</div>
+
+            <ul class="menu">
+                <li><a href="{% url 'blog:post_list' %}">The Feed</a></li>
+                <li><a href="{% url 'blog:post_list_by_category' 'main-character' %}">Main Character</a></li>
+                <li><a href="{% url 'blog:post_list_by_category' 'the-grey-zone' %}">The Grey Zone</a></li>
+                <li><a href="{% url 'blog:post_list_by_category' 'the-grind' %}">The Grind</a></li>
+                <li><a href="{% url 'blog:post_list_by_category' 'the-stash' %}">The Stash</a></li>
+            </ul>
+
+            <div class="user-menu">
+                <form method="get" action="{% url 'blog:post_search' %}" class="nav-search">
+                    <input
+                        type="search"
+                        name="q"
+                        class="nav-search-input"
+                        placeholder="Search posts..."
+                        autocomplete="off"
+                    >
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-header">
+        <div class="site-title">MY BLOG</div>
+    </div>
+
+    <div class="container main">
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        <aside class="sidebar">
+            <div class="widget author">
+                <h3>About Author</h3>
+                <img src="{% static 'author.jpeg' %}" alt="Author">
+                <h4>Mayank Kumar</h4>
+                <p>Writing about the iron, the ego, and the heart. I help people build a body they're proud of and a
+                    mindset they can lean on. Fitness. Mindset. Love. All the heavy stuff, simplified.</p>
+            </div>
+
+            <!-- Latest Posts Widget -->
+            <div class="widget">
+                <h3>Latest Posts</h3>
+                {% block sidebar_posts %}{% endblock %}
+            </div>
+
+            <!-- Most Commented Posts -->
+            <div class="widget">
+                <h3>Most Commented</h3>
+                {% block sidebar_most_commented %}{% endblock %}
+            </div>
+
+            <div class="widget">
+                <h3>Advertisement</h3>
+                <div class="ad-box">YOUR AD HERE</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-center">
+                <div class="footer-logo">MY BLOG</div>
+                <p class="footer-tagline">Writing about the iron, the ego, and the heart.<br>Fitness. Mindset. Love. All
+                    the heavy stuff, simplified.</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/mayannnn.k?igsh=YWNlcm4xanFkbGxx" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mayank-kumar-4192762b7" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/MayankConsole" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:mayannk27kr@gmail.com" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 My Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

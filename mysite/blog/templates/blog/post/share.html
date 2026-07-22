@@ -1,0 +1,35 @@
+{% extends "blog/base.html" %}
+{% block title %}Share a post{% endblock %}
+{% block content %}
+<div class="share-post">
+    <h1>Share "{{ post.title }}"</h1>
+    <p>Use any option below to share the link to this post. Sharing will happen via your own app/account.</p>
+
+    <div style="margin:16px 0; padding:12px; background:#fafafa; border:1px solid #eee; border-radius:8px;">
+        <code style="user-select:all;">{{ post_url }}</code>
+    </div>
+
+    <div class="share-buttons" style="display:flex; flex-wrap:wrap; gap:10px;">
+        <!-- Gmail compose with prefilled subject and body -->
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&su={{ post.title|urlencode }}&body={{ 'I found this post and thought you might like it \uD83D\uDCA1\n\n'|add:post_url|urlencode }}"
+           target="_blank" rel="noopener"
+           class="btn" style="background:#c0392b; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none;">✉ Email (Gmail)</a>
+
+        <!-- WhatsApp share -->
+        <a href="https://wa.me/?text={{ post.title|urlencode }}%20-%20{{ post_url|urlencode }}" target="_blank" rel="noopener" class="btn" style="background:#25D366; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none;">🟢 WhatsApp</a>
+
+        <!-- LinkedIn share -->
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ post_url|urlencode }}" target="_blank" rel="noopener" class="btn" style="background:#0A66C2; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none;">🔵 LinkedIn</a>
+
+        <!-- Instagram: no direct link share; instruct to copy link -->
+        <button type="button" onclick="navigator.clipboard.writeText('{{ post_url }}'); alert('Link copied! Paste it in Instagram bio/story.');" class="btn" style="background:#E1306C; color:#fff; padding:10px 16px; border-radius:8px; border:none; cursor:pointer;">🟣 Copy for Instagram</button>
+
+        <!-- System share sheet for supported browsers -->
+        <button type="button" onclick="if(navigator.share){navigator.share({title: '{{ post.title|escapejs }}', url: '{{ post_url|escapejs }}'});}else{alert('Native share not supported. Use the buttons or copy the link.');}" class="btn" style="background:#555; color:#fff; padding:10px 16px; border-radius:8px; border:none; cursor:pointer;">📱 Native Share</button>
+    </div>
+
+    <div style="margin-top:24px;">
+        <a href="{{ post.get_absolute_url }}" style="text-decoration:none;">← Back to Post</a>
+    </div>
+</div>
+{% endblock %}

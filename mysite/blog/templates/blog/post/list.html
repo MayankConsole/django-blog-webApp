@@ -1,0 +1,45 @@
+{% extends "blog/base.html" %}
+{% block title %}My Blog{% endblock %}
+{% block content %}
+
+{% if tag %}
+<h2 class="tag-title">Posts tagged with "{{ tag.name }}"</h2>
+{% endif %}
+
+{% for post in posts %}
+<div class="post-card">
+    {% if post.image %}
+    <div class="post-thumb">
+        <a href="{{ post.get_absolute_url }}">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+        </a>
+    </div>
+    {% endif %}
+    <div class="post-body">
+        {% if post.category %}
+        <p class="categories">{{ post.category }}</p>
+        {% endif %}
+        <h2>
+            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+        </h2>
+        <p class="meta">
+            <span class="author">{{ post.author }}</span>
+            <span class="date"> / {{ post.publish }}</span>
+        </p>
+        <p>{{ post.body|truncatewords:30 }}</p>
+        <a class="read-more" href="{{ post.get_absolute_url }}">Continue Reading →</a>
+    </div>
+</div>
+{% endfor %}
+{% include "blog/pagination.html" with page=posts %}
+
+{% endblock %}
+
+{% block sidebar_posts %}
+{% for post in latest_posts %}
+<div class="latest-post-item">
+    <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+    <span class="latest-post-date">{{ post.publish|date:"M d, Y" }}</span>
+</div>
+{% endfor %}
+{% endblock %}

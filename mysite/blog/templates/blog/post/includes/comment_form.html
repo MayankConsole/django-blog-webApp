@@ -1,0 +1,21 @@
+<div class="comment-form-wrap">
+    <h2>Add a new comment</h2>
+    <form action="{% url 'blog:post_comment' post.id %}" method="post">
+        {% csrf_token %}
+        <div class="form-row">
+            <div class="left">
+                <label for="id_name">Name</label>
+                <input type="text" id="id_name" name="name" maxlength="80" required>
+            </div>
+            <div class="left">
+                <label for="id_email">Email</label>
+                <input type="email" id="id_email" name="email" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="id_body">Comment</label>
+            <textarea id="id_body" name="body" rows="6" required></textarea>
+        </div>
+        <input type="submit" value="Add Comment">
+    </form>
+</div>
