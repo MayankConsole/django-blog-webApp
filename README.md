@@ -1,5 +1,13 @@
 # My Blog Django Project
 
+## Preview
+
+![Project Preview](preview.png)
+
+## Demo Video
+
+Watch the project demo here: [Demo Video](https://drive.google.com/file/d/1xJhInlhX-_0fJLptnCzFOTXUGD1-Kj2d/view?usp=sharing)
+
 This repository contains a Django blog application built inside the `mysite` project directory.
 
 ## What this project includes
